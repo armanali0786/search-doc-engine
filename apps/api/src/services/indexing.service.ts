@@ -53,7 +53,11 @@ export class IndexingService {
     try {
       const buffer = await this.storage.get(record.storageKey);
       const extractedText = await extractText(buffer, record.contentType);
-      const tokens = tokenize(extractedText, { removeStopWords: true });
+      const bodyTokens = tokenize(extractedText, { removeStopWords: true });
+
+      const filenameTokens = tokenize(record.filename.replace(/[._\-]/g, ' '), { removeStopWords: false });
+      const categoryTokens = record.category ? tokenize(record.category, { removeStopWords: false }) : [];
+      const tokens = Array.from(new Set([...filenameTokens, ...categoryTokens, ...bodyTokens]));
 
       await this.documentContent.upsert(documentId, extractedText, tokens);
       this.addToIndex(record, extractedText, tokens);
@@ -84,7 +88,12 @@ export class IndexingService {
     for (const record of readyDocuments) {
       const content = await this.documentContent.findByDocumentId(record.id);
       if (!content) continue;
-      this.addToIndex(record, content.extractedText, content.tokens);
+
+      const filenameTokens = tokenize(record.filename.replace(/[._\-]/g, ' '), { removeStopWords: false });
+      const categoryTokens = record.category ? tokenize(record.category, { removeStopWords: false }) : [];
+      const tokens = Array.from(new Set([...filenameTokens, ...categoryTokens, ...content.tokens]));
+
+      this.addToIndex(record, content.extractedText, tokens);
     }
 
     const relations = await this.documentRelations.listAll();

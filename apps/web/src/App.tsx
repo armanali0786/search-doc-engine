@@ -5,6 +5,8 @@ import { ProtectedRoute } from './components/ProtectedRoute.js';
 import { AuthProvider } from './hooks/useAuth.js';
 import { AnalyticsPage } from './pages/AnalyticsPage.js';
 import { DocumentPage } from './pages/DocumentPage.js';
+import { EngineeringPage } from './pages/EngineeringPage.js';
+import { HomePage } from './pages/HomePage.js';
 import { LoginPage } from './pages/LoginPage.js';
 import { RegisterPage } from './pages/RegisterPage.js';
 import { SearchPage } from './pages/SearchPage.js';
@@ -22,7 +24,7 @@ export function App() {
             path="/"
             element={
               <ProtectedRoute>
-                <SearchPage />
+                <HomePage />
               </ProtectedRoute>
             }
           />
@@ -35,10 +37,10 @@ export function App() {
             }
           />
           <Route
-            path="/documents/:id"
+            path="/search"
             element={
               <ProtectedRoute>
-                <DocumentPage />
+                <SearchPage />
               </ProtectedRoute>
             }
           />
@@ -47,6 +49,22 @@ export function App() {
             element={
               <ProtectedRoute>
                 <AnalyticsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/engineering"
+            element={
+              <ProtectedRoute>
+                <EngineeringPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/documents/:id"
+            element={
+              <ProtectedRoute>
+                <DocumentPage />
               </ProtectedRoute>
             }
           />

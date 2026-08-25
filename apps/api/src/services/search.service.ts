@@ -32,7 +32,7 @@ export class SearchService {
 
     const cached = this.queryCache.get(options.q, options.limit, options.fileType, options.category);
     if (cached) {
-      await this.recordSearch(options, cached.total, true, performance.now() - startedAt);
+      void this.recordSearch(options, cached.total, true, performance.now() - startedAt).catch(() => {});
       return {
         query: options.q,
         results: cached.results,
@@ -45,7 +45,7 @@ export class SearchService {
     const { results, total } = this.executeSearch(options);
 
     this.queryCache.set(options.q, options.limit, { results, total }, options.fileType, options.category);
-    await this.recordSearch(options, total, false, performance.now() - startedAt);
+    void this.recordSearch(options, total, false, performance.now() - startedAt).catch(() => {});
 
     return {
       query: options.q,

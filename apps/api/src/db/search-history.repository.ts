@@ -17,19 +17,23 @@ export class SearchHistoryRepository {
   constructor(private readonly db: Db) {}
 
   async record(input: SearchHistoryInput): Promise<void> {
-    const tookMsInt = Math.max(0, Math.round(Number(input.tookMs) || 0));
-    const countInt = Math.max(0, Math.round(Number(input.resultCount) || 0));
-    await this.db.query(
-      `INSERT INTO search_history (user_id, query, took_ms, result_count, cache_hit)
-       VALUES ($1, $2, $3, $4, $5)`,
-      [
-        input.userId,
-        input.query,
-        tookMsInt,
-        countInt,
-        input.cacheHit,
-      ],
-    );
+    try {
+      const tookMsInt = Math.max(0, Math.round(Number(input.tookMs) || 0));
+      const countInt = Math.max(0, Math.round(Number(input.resultCount) || 0));
+      await this.db.query(
+        `INSERT INTO search_history (user_id, query, took_ms, result_count, cache_hit)
+         VALUES ($1, $2, $3, $4, $5)`,
+        [
+          input.userId,
+          input.query,
+          tookMsInt,
+          countInt,
+          input.cacheHit,
+        ],
+      );
+    } catch (err) {
+      // Telemetry record error non-blocking
+    }
   }
 
   async countInRange(from: Date, to: Date): Promise<number> {

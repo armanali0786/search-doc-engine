@@ -17,13 +17,19 @@ export function NavBar() {
 
       <nav className="nav-center">
         <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}>
-          Search
+          Home
         </Link>
         <Link to="/upload" className={`nav-link ${location.pathname === '/upload' ? 'active' : ''}`}>
           Upload
         </Link>
+        <Link to="/search" className={`nav-link ${location.pathname === '/search' ? 'active' : ''}`}>
+          Search
+        </Link>
         <Link to="/analytics" className={`nav-link ${location.pathname === '/analytics' ? 'active' : ''}`}>
           Analytics
+        </Link>
+        <Link to="/engineering" className={`nav-link ${location.pathname === '/engineering' ? 'active' : ''}`}>
+          Engineering
         </Link>
       </nav>
 
