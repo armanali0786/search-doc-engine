@@ -6,6 +6,39 @@ The project demonstrates how fundamental Data Structures and Algorithms can be c
 
 The system supports document ingestion, indexing, full-text search, autocomplete, Boolean queries, result ranking, Top-K retrieval, related-document discovery, query caching, analytics, benchmarking, and algorithm visualization.
 
+## Getting Started
+
+Prerequisites: Node.js 20+, Docker (for Postgres).
+
+```bash
+npm install
+
+# start Postgres
+docker compose up -d postgres
+
+# apply migrations
+cp apps/api/.env.example apps/api/.env
+npm run migrate --workspace apps/api
+
+# run the API and web app
+npm run dev:api
+npm run dev:web
+```
+
+The API listens on `http://localhost:4000`, the web app on `http://localhost:5173`.
+
+Other useful commands:
+
+```bash
+npm test                              # run all test suites
+npm run typecheck                     # typecheck every workspace
+npm run lint                          # lint every workspace
+npm run benchmark --workspace apps/api  # naive vs. inverted-index vs. cached search benchmark
+docker compose up --build             # run the full stack (Postgres + API + web) in containers
+```
+
+See [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) for the repository layout.
+
 1. Project Vision
 
 The goal is to build a search engine from the ground up where the core search functionality is powered by custom DSA implementations.
