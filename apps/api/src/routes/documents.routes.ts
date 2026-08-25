@@ -33,6 +33,12 @@ export async function documentsRoutes(app: FastifyInstance, container: Container
     },
   );
 
+  app.get(
+    '/api/documents',
+    { preHandler: app.authenticate },
+    async (request) => container.documentService.list(request.user!.id),
+  );
+
   app.get<{ Params: DocumentParams }>(
     '/api/documents/:id',
     { preHandler: app.authenticate },

@@ -81,6 +81,11 @@ export class DocumentService {
     return toMetadata(record);
   }
 
+  async list(requesterId: string): Promise<DocumentMetadata[]> {
+    const records = await this.documents.listAll(requesterId);
+    return records.map(toMetadata);
+  }
+
   async get(documentId: string, requesterId: string): Promise<DocumentMetadata> {
     const record = await this.documents.findById(documentId);
     if (!record) throw AppError.notFound('Document not found');

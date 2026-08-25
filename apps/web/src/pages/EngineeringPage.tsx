@@ -69,7 +69,7 @@ export function EngineeringPage() {
             fontWeight: 600,
           }}
         >
-          1. Inverted Index ($O(\log N)$)
+          1. Inverted Index (O(log N))
         </button>
 
         <button
@@ -85,7 +85,7 @@ export function EngineeringPage() {
             fontWeight: 600,
           }}
         >
-          2. Trie Prefix Tree ($O(L)$)
+          2. Trie Prefix Tree (O(L))
         </button>
 
         <button
@@ -101,7 +101,7 @@ export function EngineeringPage() {
             fontWeight: 600,
           }}
         >
-          3. $O(1)$ LRU Cache
+          3. O(1) LRU Cache
         </button>
 
         <button
@@ -147,7 +147,7 @@ export function EngineeringPage() {
               <div>
                 <h2 style={{ fontSize: '1.8rem', marginBottom: '0.5rem' }}>Inverted Index & Posting Lists</h2>
                 <p className="text-muted">
-                  Instead of scanning entire text files ($O(N)$ full table scan), terms are mapped to sorted integer posting lists. Set intersection computes boolean AND queries instantly.
+                  Instead of scanning entire text files (O(N) full table scan), terms are mapped to sorted integer posting lists. Set intersection computes boolean AND queries instantly.
                 </p>
               </div>
               <span className="badge-pill" style={{ fontFamily: 'var(--font-mono)' }}>Complexity: O(log N)</span>
@@ -211,7 +211,7 @@ export function EngineeringPage() {
             <div style={{ backgroundColor: '#faf9f5', padding: '1.25rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)' }}>
               <h4 style={{ marginBottom: '0.5rem' }}>💡 How It Works:</h4>
               <p style={{ fontSize: '0.95rem', color: '#52524e' }}>
-                When searching for multiple terms (e.g. <code>resume AND kubernetes</code>), DocEngine runs a 2-pointer <strong>Set Intersection algorithm</strong> over the two posting lists in $O(N_1 + N_2)$ time, completely avoiding costly SQL table scans.
+                When searching for multiple terms (e.g. <code>resume AND kubernetes</code>), DocEngine runs a 2-pointer <strong>Set Intersection algorithm</strong> over the two posting lists in O(N1 + N2) time, completely avoiding costly SQL table scans.
               </p>
             </div>
           </div>
@@ -224,7 +224,7 @@ export function EngineeringPage() {
               <div>
                 <h2 style={{ fontSize: '1.8rem', marginBottom: '0.5rem' }}>Trie Prefix Autocomplete Tree</h2>
                 <p className="text-muted">
-                  Character-by-character tree structure that resolves autocomplete suggestions in $O(L)$ time (length of prefix), independent of total document volume.
+                  Character-by-character tree structure that resolves autocomplete suggestions in O(L) time (length of prefix), independent of total document volume.
                 </p>
               </div>
               <span className="badge-pill" style={{ fontFamily: 'var(--font-mono)' }}>Complexity: O(L)</span>
@@ -286,7 +286,7 @@ export function EngineeringPage() {
               <div>
                 <h2 style={{ fontSize: '1.8rem', marginBottom: '0.5rem' }}>O(1) LRU Query Cache</h2>
                 <p className="text-muted">
-                  Combines a HashMap (for instant key lookup) with a Doubly Linked List (for $O(1)$ node promotion to HEAD and eviction from TAIL).
+                  Combines a HashMap (for instant key lookup) with a Doubly Linked List (for O(1) node promotion to HEAD and eviction from TAIL).
                 </p>
               </div>
               <span className="badge-pill" style={{ fontFamily: 'var(--font-mono)' }}>Complexity: O(1)</span>
@@ -343,7 +343,7 @@ export function EngineeringPage() {
             <div style={{ backgroundColor: '#faf9f5', padding: '1.25rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)' }}>
               <h4 style={{ marginBottom: '0.5rem' }}>💡 How It Works:</h4>
               <p style={{ fontSize: '0.95rem', color: '#52524e' }}>
-                When a query is requested again, its node is spliced out of the list and moved to <code>HEAD</code> in $O(1)$ time. If capacity is exceeded, the node at <code>TAIL</code> is evicted in $O(1)$ time.
+                When a query is requested again, its node is spliced out of the list and moved to <code>HEAD</code> in O(1) time. If capacity is exceeded, the node at <code>TAIL</code> is evicted in O(1) time.
               </p>
             </div>
           </div>
@@ -356,7 +356,7 @@ export function EngineeringPage() {
               <div>
                 <h2 style={{ fontSize: '1.8rem', marginBottom: '0.5rem' }}>Min-Heap Top-K Candidate Retrieval</h2>
                 <p className="text-muted">
-                  Instead of sorting all 100,000 document matches ($O(N \log N)$), DocEngine uses a Min-Heap Priority Queue to extract only the top $K$ relevant items in $O(N \log K)$ time.
+                  Instead of sorting all 100,000 document matches (O(N log N)), DocEngine uses a Min-Heap Priority Queue to extract only the top K relevant items in O(N log K) time.
                 </p>
               </div>
               <span className="badge-pill" style={{ fontFamily: 'var(--font-mono)' }}>Complexity: O(N log K)</span>
@@ -386,7 +386,7 @@ export function EngineeringPage() {
             <div style={{ backgroundColor: '#faf9f5', padding: '1.25rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)' }}>
               <h4 style={{ marginBottom: '0.5rem' }}>💡 How It Works:</h4>
               <p style={{ fontSize: '0.95rem', color: '#52524e' }}>
-                As candidates are scored, if a candidate's score exceeds the Min-Heap root score, the root is popped and the new candidate is inserted in $O(\log K)$ time.
+                As candidates are scored, if a candidate's score exceeds the Min-Heap root score, the root is popped and the new candidate is inserted in O(log K) time.
               </p>
             </div>
           </div>
@@ -399,7 +399,7 @@ export function EngineeringPage() {
               <div>
                 <h2 style={{ fontSize: '1.8rem', marginBottom: '0.5rem' }}>Segment Tree Rolling Telemetry</h2>
                 <p className="text-muted">
-                  Stores search query volume across 24-hour minute buckets. Querying any time window completes in $O(\log N)$ range tree steps instead of costly SQL aggregation.
+                  Stores search query volume across 24-hour minute buckets. Querying any time window completes in O(log N) range tree steps instead of costly SQL aggregation.
                 </p>
               </div>
               <span className="badge-pill" style={{ fontFamily: 'var(--font-mono)' }}>Complexity: O(log N)</span>
@@ -437,7 +437,7 @@ export function EngineeringPage() {
             <div style={{ backgroundColor: '#faf9f5', padding: '1.25rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)' }}>
               <h4 style={{ marginBottom: '0.5rem' }}>💡 How It Works:</h4>
               <p style={{ fontSize: '0.95rem', color: '#52524e' }}>
-                Each parent node stores the pre-computed sum of its children. Range queries combine pre-calculated sub-tree sums in $O(\log N)$ time rather than iterating over raw log rows.
+                Each parent node stores the pre-computed sum of its children. Range queries combine pre-calculated sub-tree sums in O(log N) time rather than iterating over raw log rows.
               </p>
             </div>
           </div>

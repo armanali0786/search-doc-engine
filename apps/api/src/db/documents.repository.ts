@@ -102,6 +102,20 @@ export class DocumentsRepository {
     return result.rows.map(toDocument);
   }
 
+  async listAll(ownerId?: string): Promise<DocumentRecord[]> {
+    if (ownerId) {
+      const result = await this.db.query<DocumentRow>(
+        `SELECT * FROM documents WHERE owner_id = $1 ORDER BY created_at DESC`,
+        [ownerId],
+      );
+      return result.rows.map(toDocument);
+    }
+    const result = await this.db.query<DocumentRow>(
+      `SELECT * FROM documents ORDER BY created_at DESC`,
+    );
+    return result.rows.map(toDocument);
+  }
+
   async countByStatus(status: DocumentStatus): Promise<number> {
     const result = await this.db.query<{ count: string }>(
       `SELECT COUNT(*)::text as count FROM documents WHERE status = $1`,

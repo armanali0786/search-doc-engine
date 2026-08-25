@@ -20,14 +20,8 @@ export function App() {
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route
-            path="/"
-            element={
-              <ProtectedRoute>
-                <HomePage />
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/engineering" element={<EngineeringPage />} />
           <Route
             path="/upload"
             element={
@@ -49,14 +43,6 @@ export function App() {
             element={
               <ProtectedRoute>
                 <AnalyticsPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/engineering"
-            element={
-              <ProtectedRoute>
-                <EngineeringPage />
               </ProtectedRoute>
             }
           />

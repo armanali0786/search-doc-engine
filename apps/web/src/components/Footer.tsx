@@ -35,6 +35,7 @@ export function Footer() {
           </ul>
         </div>
 
+        {/* 
         <div className="footer-col">
           <h4>DocEngine</h4>
           <ul>
@@ -44,11 +45,11 @@ export function Footer() {
             <li><a href="#terms">Terms of Service</a></li>
           </ul>
         </div>
+        */}
       </div>
 
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} DocEngine. Built with TypeScript, React & Fastify.</span>
-        <span>Anthropic Editorial Style Palette (#faf9f5 / #cc785c / #181715)</span>
       </div>
     </footer>
   );

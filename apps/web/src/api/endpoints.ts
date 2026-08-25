@@ -31,6 +31,10 @@ export function uploadDocument(file: File, category?: string): Promise<DocumentM
   return apiRequest('/api/documents', { method: 'POST', body: formData });
 }
 
+export function listDocuments(): Promise<DocumentMetadata[]> {
+  return apiRequest('/api/documents');
+}
+
 export function getDocument(id: string): Promise<DocumentMetadata> {
   return apiRequest(`/api/documents/${id}`);
 }
