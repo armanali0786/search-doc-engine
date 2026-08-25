@@ -73,7 +73,8 @@ export function AnalyticsPage() {
 }
 
 function CustomTooltip({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) {
-  if (active && payload && payload.length) {
+  if (active && payload && payload.length > 0 && payload[0]) {
+    const item = payload[0];
     return (
       <div
         style={{
@@ -90,7 +91,7 @@ function CustomTooltip({ active, payload, label }: { active?: boolean; payload?:
         </div>
         <div style={{ color: '#FFFFFF', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
           <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#50ab76' }} />
-          <span>Total Volume: <strong style={{ color: '#50ab76' }}>{payload[0].value}</strong></span>
+          <span>Total Volume: <strong style={{ color: '#50ab76' }}>{item.value}</strong></span>
         </div>
       </div>
     );
