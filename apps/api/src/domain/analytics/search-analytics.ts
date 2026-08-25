@@ -17,11 +17,16 @@ export class SearchAnalytics {
     return Math.floor(timestampMs / BUCKET_MS) % WINDOW_BUCKETS;
   }
 
+  private highestTimestamp = 0;
+
   recordSearch(timestampMs: number = Date.now()): void {
     const index = this.bucketIndex(timestampMs);
     this.counts[index] = (this.counts[index] ?? 0) + 1;
     this.tree.update(index, this.counts[index]!);
-    this.windowStartBucket = this.bucketIndex(timestampMs);
+    if (timestampMs >= this.highestTimestamp) {
+      this.highestTimestamp = timestampMs;
+      this.windowStartBucket = index;
+    }
   }
 
   /** Approximate count of searches in [fromMs, toMs], bounded by the 24h rolling window. */
