@@ -25,7 +25,7 @@ export function RegisterPage() {
     <div className="container-editorial">
       <div className="auth-page-wrapper">
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-          <SpikeMark size={28} color="#cc785c" />
+          <SpikeMark size={32} color="#00ED64" />
           <h1 style={{ marginTop: '0.75rem', fontSize: '2.5rem', marginBottom: '0.25rem' }}>Get Started</h1>
           <p className="text-muted" style={{ fontSize: '0.95rem' }}>
             Create your account to start building and searching document indexes.
@@ -57,7 +57,7 @@ export function RegisterPage() {
             />
           </div>
 
-          <button type="submit" className="btn-primary" style={{ height: '44px', marginTop: '0.5rem' }}>
+          <button type="submit" className="btn-primary" style={{ height: '46px', marginTop: '0.5rem', width: '100%' }}>
             Create Account
           </button>
         </form>
@@ -66,7 +66,7 @@ export function RegisterPage() {
 
         <div style={{ marginTop: '2rem', textAlign: 'center', fontSize: '0.9rem', color: 'var(--color-muted)' }}>
           Already have an account?{' '}
-          <Link to="/login" style={{ color: 'var(--color-primary)', fontWeight: 500, textDecoration: 'none' }}>
+          <Link to="/login" style={{ color: '#00684A', fontWeight: 600, textDecoration: 'none' }}>
             Sign in
           </Link>
         </div>

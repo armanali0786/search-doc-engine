@@ -6,7 +6,7 @@ export function Footer() {
       <div className="footer-inner">
         <div className="footer-col">
           <div className="footer-brand">
-            <SpikeMark size={20} color="#cc785c" />
+            <SpikeMark size={20} color="#50ab76" />
             <span>DocEngine</span>
           </div>
           <p style={{ fontSize: '0.85rem', color: 'var(--color-on-dark-soft)', maxWidth: '280px' }}>

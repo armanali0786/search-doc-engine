@@ -43,7 +43,7 @@ export function EngineeringPage() {
     <div className="container-editorial" style={{ paddingTop: '2.5rem', paddingBottom: '5rem' }}>
       {/* Page Header */}
       <section className="section-header" style={{ textAlign: 'left', marginBottom: '3rem' }}>
-        <span className="badge-coral" style={{ marginBottom: '1rem', display: 'inline-block' }}>
+        <span className="badge-green" style={{ marginBottom: '1rem', display: 'inline-block' }}>
           DEEP COMPUTER SCIENCE & ARCHITECTURE
         </span>
         <h1 style={{ fontSize: '2.8rem', lineHeight: 1.15, marginBottom: '1rem' }}>
@@ -61,12 +61,14 @@ export function EngineeringPage() {
           className={`btn-secondary ${activeTab === 'inverted' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('inverted')}
           style={{
-            padding: '10px 18px',
-            backgroundColor: activeTab === 'inverted' ? 'var(--color-primary)' : 'var(--color-surface)',
-            color: activeTab === 'inverted' ? '#ffffff' : 'var(--color-on-canvas)',
-            border: '1px solid var(--color-border)',
-            borderRadius: 'var(--radius-md)',
-            fontWeight: 600,
+            padding: '10px 20px',
+            backgroundColor: activeTab === 'inverted' ? '#50ab76' : '#ffffff',
+            color: activeTab === 'inverted' ? '#ffffff' : 'var(--color-ink)',
+            border: activeTab === 'inverted' ? 'none' : '1px solid var(--color-hairline-strong)',
+            borderRadius: '9999px',
+            fontWeight: 700,
+            cursor: 'pointer',
+            boxShadow: activeTab === 'inverted' ? '0 2px 8px rgba(80, 171, 118, 0.35)' : 'none',
           }}
         >
           1. Inverted Index (O(log N))
@@ -77,12 +79,14 @@ export function EngineeringPage() {
           className={`btn-secondary ${activeTab === 'trie' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('trie')}
           style={{
-            padding: '10px 18px',
-            backgroundColor: activeTab === 'trie' ? 'var(--color-primary)' : 'var(--color-surface)',
-            color: activeTab === 'trie' ? '#ffffff' : 'var(--color-on-canvas)',
-            border: '1px solid var(--color-border)',
-            borderRadius: 'var(--radius-md)',
-            fontWeight: 600,
+            padding: '10px 20px',
+            backgroundColor: activeTab === 'trie' ? '#50ab76' : '#ffffff',
+            color: activeTab === 'trie' ? '#ffffff' : 'var(--color-ink)',
+            border: activeTab === 'trie' ? 'none' : '1px solid var(--color-hairline-strong)',
+            borderRadius: '9999px',
+            fontWeight: 700,
+            cursor: 'pointer',
+            boxShadow: activeTab === 'trie' ? '0 2px 8px rgba(80, 171, 118, 0.35)' : 'none',
           }}
         >
           2. Trie Prefix Tree (O(L))
@@ -93,12 +97,14 @@ export function EngineeringPage() {
           className={`btn-secondary ${activeTab === 'lru' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('lru')}
           style={{
-            padding: '10px 18px',
-            backgroundColor: activeTab === 'lru' ? 'var(--color-primary)' : 'var(--color-surface)',
-            color: activeTab === 'lru' ? '#ffffff' : 'var(--color-on-canvas)',
-            border: '1px solid var(--color-border)',
-            borderRadius: 'var(--radius-md)',
-            fontWeight: 600,
+            padding: '10px 20px',
+            backgroundColor: activeTab === 'lru' ? '#50ab76' : '#ffffff',
+            color: activeTab === 'lru' ? '#ffffff' : 'var(--color-ink)',
+            border: activeTab === 'lru' ? 'none' : '1px solid var(--color-hairline-strong)',
+            borderRadius: '9999px',
+            fontWeight: 700,
+            cursor: 'pointer',
+            boxShadow: activeTab === 'lru' ? '0 2px 8px rgba(80, 171, 118, 0.35)' : 'none',
           }}
         >
           3. O(1) LRU Cache
@@ -109,12 +115,14 @@ export function EngineeringPage() {
           className={`btn-secondary ${activeTab === 'heap' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('heap')}
           style={{
-            padding: '10px 18px',
-            backgroundColor: activeTab === 'heap' ? 'var(--color-primary)' : 'var(--color-surface)',
-            color: activeTab === 'heap' ? '#ffffff' : 'var(--color-on-canvas)',
-            border: '1px solid var(--color-border)',
-            borderRadius: 'var(--radius-md)',
-            fontWeight: 600,
+            padding: '10px 20px',
+            backgroundColor: activeTab === 'heap' ? '#50ab76' : '#ffffff',
+            color: activeTab === 'heap' ? '#ffffff' : 'var(--color-ink)',
+            border: activeTab === 'heap' ? 'none' : '1px solid var(--color-hairline-strong)',
+            borderRadius: '9999px',
+            fontWeight: 700,
+            cursor: 'pointer',
+            boxShadow: activeTab === 'heap' ? '0 2px 8px rgba(80, 171, 118, 0.35)' : 'none',
           }}
         >
           4. Min-Heap Top-K
@@ -125,12 +133,14 @@ export function EngineeringPage() {
           className={`btn-secondary ${activeTab === 'segment' ? 'active-tab' : ''}`}
           onClick={() => setActiveTab('segment')}
           style={{
-            padding: '10px 18px',
-            backgroundColor: activeTab === 'segment' ? 'var(--color-primary)' : 'var(--color-surface)',
-            color: activeTab === 'segment' ? '#ffffff' : 'var(--color-on-canvas)',
-            border: '1px solid var(--color-border)',
-            borderRadius: 'var(--radius-md)',
-            fontWeight: 600,
+            padding: '10px 20px',
+            backgroundColor: activeTab === 'segment' ? '#50ab76' : '#ffffff',
+            color: activeTab === 'segment' ? '#ffffff' : 'var(--color-ink)',
+            border: activeTab === 'segment' ? 'none' : '1px solid var(--color-hairline-strong)',
+            borderRadius: '9999px',
+            fontWeight: 700,
+            cursor: 'pointer',
+            boxShadow: activeTab === 'segment' ? '0 2px 8px rgba(80, 171, 118, 0.35)' : 'none',
           }}
         >
           5. Segment Tree Telemetry
@@ -193,11 +203,11 @@ export function EngineeringPage() {
                         key={docId}
                         style={{
                           padding: '8px 14px',
-                          backgroundColor: '#cc785c',
+                          backgroundColor: '#50ab76',
                           color: '#ffffff',
                           borderRadius: '6px',
                           fontWeight: 'bold',
-                          boxShadow: '0 2px 8px rgba(204,120,92,0.4)',
+                          boxShadow: '0 2px 8px rgba(80,171,118,0.3)',
                         }}
                       >
                         Doc #{docId}
@@ -252,15 +262,15 @@ export function EngineeringPage() {
                 <div style={{ padding: '8px 14px', border: '1px solid #52524e', borderRadius: '50%', textAlign: 'center' }}>[ROOT]</div>
                 {triePrefix.split('').map((char, idx) => (
                   <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <span style={{ color: '#cc785c', fontWeight: 'bold' }}>➔</span>
+                    <span style={{ color: '#50ab76', fontWeight: 'bold' }}>➔</span>
                     <div
                       style={{
                         padding: '10px 16px',
-                        backgroundColor: '#cc785c',
+                        backgroundColor: '#50ab76',
                         color: '#ffffff',
                         borderRadius: '8px',
                         fontWeight: 'bold',
-                        boxShadow: '0 2px 10px rgba(204,120,92,0.5)',
+                        boxShadow: '0 2px 10px rgba(80,171,118,0.4)',
                       }}
                     >
                       '{char}'
@@ -324,7 +334,8 @@ export function EngineeringPage() {
                     <div
                       style={{
                         padding: '10px 14px',
-                        backgroundColor: idx === 0 ? '#cc785c' : '#27272a',
+                        backgroundColor: idx === 0 ? '#50ab76' : '#27272a',
+                        color: '#ffffff',
                         border: '1px solid #52524e',
                         borderRadius: '8px',
                         fontSize: '0.9rem',
@@ -369,7 +380,7 @@ export function EngineeringPage() {
               </div>
               
               <div style={{ display: 'inline-block', position: 'relative' }}>
-                <div style={{ padding: '12px 20px', backgroundColor: '#cc785c', color: '#fff', borderRadius: '8px', fontWeight: 'bold', display: 'inline-block' }}>
+                <div style={{ padding: '12px 20px', backgroundColor: '#50ab76', color: '#ffffff', borderRadius: '8px', fontWeight: 'bold', display: 'inline-block' }}>
                   Root (Score: 0.72)
                 </div>
                 <div style={{ margin: '1rem 0', display: 'flex', gap: '3rem', justifyContent: 'center' }}>
@@ -412,23 +423,23 @@ export function EngineeringPage() {
               </div>
               
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem', textAlign: 'center' }}>
-                <div style={{ padding: '1rem', backgroundColor: '#27272a', borderRadius: '8px', border: '1px solid #52524e' }}>
-                  <div style={{ color: '#cc785c', fontWeight: 'bold' }}>Bucket 00:00 - 06:00</div>
+                <div style={{ padding: '1rem', backgroundColor: '#001922', borderRadius: '8px', border: '1px solid rgba(0,237,100,0.2)' }}>
+                  <div style={{ color: '#00ED64', fontWeight: 'bold' }}>Bucket 00:00 - 06:00</div>
                   <div style={{ fontSize: '1.2rem', marginTop: '0.5rem' }}>142 searches</div>
                 </div>
 
-                <div style={{ padding: '1rem', backgroundColor: '#27272a', borderRadius: '8px', border: '1px solid #52524e' }}>
-                  <div style={{ color: '#cc785c', fontWeight: 'bold' }}>Bucket 06:00 - 12:00</div>
+                <div style={{ padding: '1rem', backgroundColor: '#001922', borderRadius: '8px', border: '1px solid rgba(0,237,100,0.2)' }}>
+                  <div style={{ color: '#00ED64', fontWeight: 'bold' }}>Bucket 06:00 - 12:00</div>
                   <div style={{ fontSize: '1.2rem', marginTop: '0.5rem' }}>389 searches</div>
                 </div>
 
-                <div style={{ padding: '1rem', backgroundColor: '#27272a', borderRadius: '8px', border: '1px solid #52524e' }}>
-                  <div style={{ color: '#cc785c', fontWeight: 'bold' }}>Bucket 12:00 - 18:00</div>
+                <div style={{ padding: '1rem', backgroundColor: '#001922', borderRadius: '8px', border: '1px solid rgba(0,237,100,0.2)' }}>
+                  <div style={{ color: '#00ED64', fontWeight: 'bold' }}>Bucket 12:00 - 18:00</div>
                   <div style={{ fontSize: '1.2rem', marginTop: '0.5rem' }}>512 searches</div>
                 </div>
 
-                <div style={{ padding: '1rem', backgroundColor: '#27272a', borderRadius: '8px', border: '1px solid #52524e' }}>
-                  <div style={{ color: '#cc785c', fontWeight: 'bold' }}>Bucket 18:00 - 24:00</div>
+                <div style={{ padding: '1rem', backgroundColor: '#001922', borderRadius: '8px', border: '1px solid rgba(0,237,100,0.2)' }}>
+                  <div style={{ color: '#00ED64', fontWeight: 'bold' }}>Bucket 18:00 - 24:00</div>
                   <div style={{ fontSize: '1.2rem', marginTop: '0.5rem' }}>201 searches</div>
                 </div>
               </div>

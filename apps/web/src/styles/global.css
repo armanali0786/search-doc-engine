@@ -1,50 +1,63 @@
-/* Claude.com Inspired Design System for DocEngine */
+/* MongoDB Developer Style Design System for DocEngine */
 :root {
   /* Brand & Accent Colors */
-  --color-primary: #cc785c;
-  --color-primary-active: #a9583e;
-  --color-primary-disabled: #e6dfd8;
-  --color-accent-teal: #5db8a6;
-  --color-accent-amber: #e8a55a;
+  --color-primary: #50ab76;             /* Emerald Mint Green (#50ab76) - primary CTA */
+  --color-primary-active: #3f8c5f;      /* Pressed state green */
+  --color-primary-disabled: #E8EDEB;    /* Disabled button background */
+  --color-brand-green-dark: #50ab76;    /* Dark green for inline links & text accents */
+  --color-brand-green-soft: #EDF7F1;    /* Pale mint background tint */
+
+  --color-brand-teal-deep: #001E2B;     /* Deep Navy Teal (Hero bands, footer, dark cards) */
+  --color-brand-teal-mid: #023440;      /* Mid-spectrum teal */
+
+  /* Category Accents (Course Tags / Features) */
+  --color-accent-purple: #9061F9;      /* Database & Security tag */
+  --color-accent-orange: #FF6B00;      /* Search tag */
+  --color-accent-pink: #E11D48;        /* Product tag */
+  --color-accent-blue: #0284C7;        /* Cloud / Atlas tag */
 
   /* Surface Colors */
-  --color-canvas: #faf9f5;
-  --color-surface-soft: #f5f0e8;
-  --color-surface-card: #efe9de;
-  --color-surface-cream-strong: #e8e0d2;
-  --color-surface-dark: #181715;
-  --color-surface-dark-elevated: #252320;
-  --color-surface-dark-soft: #1f1e1b;
-  --color-hairline: #e6dfd8;
-  --color-hairline-soft: #ebe6df;
+  --color-canvas: #FFFFFF;              /* Pure white page background */
+  --color-surface-soft: #F9FBFA;        /* Subtle section background */
+  --color-surface-card: #FFFFFF;        /* Standard card background */
+  --color-surface-feature: #EDF7F1;     /* Pale mint featured tier background */
+  --color-surface-dark: #001E2B;        /* Deep navy hero & dark mockup canvas */
+  --color-surface-dark-elevated: #0B2B39;
+  --color-surface-dark-soft: #052431;
+
+  /* Borders / Hairlines */
+  --color-hairline: #E8EDEB;
+  --color-hairline-soft: #F1F5F4;
+  --color-hairline-strong: #C1C7C6;
+  --color-hairline-dark: #1C2D37;
 
   /* Text Colors */
-  --color-ink: #141413;
-  --color-body-strong: #252523;
-  --color-body: #3d3d3a;
-  --color-muted: #6c6a64;
-  --color-muted-soft: #8e8b82;
-  --color-on-primary: #ffffff;
-  --color-on-dark: #faf9f5;
-  --color-on-dark-soft: #a09d96;
+  --color-ink: #001E2B;                 /* Deep Navy Teal primary headline & body */
+  --color-body-strong: #001E2B;
+  --color-body: #1C2D37;
+  --color-muted: #5C6F84;
+  --color-muted-soft: #8899A6;
+  --color-on-primary: #FFFFFF;          /* White text on #50ab76 CTA pill */
+  --color-on-dark: #FFFFFF;             /* White text on dark surfaces */
+  --color-on-dark-soft: #A2B5CD;        /* Muted text on dark surfaces */
 
   /* Semantic Colors */
-  --color-success: #5db872;
-  --color-warning: #d4a017;
-  --color-error: #c64545;
+  --color-success: #00ED64;
+  --color-warning: #FF6B00;
+  --color-error: #E11D48;
 
   /* Typography Families */
-  --font-serif: 'Cormorant Garamond', 'Tiempos Headline', Garamond, serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-serif: 'Euclid Circular A', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Euclid Circular A', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Source Code Pro', 'JetBrains Mono', 'Fira Code', Consolas, monospace;
 
   /* Radius Scale */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-pill: 9999px;
+  --radius-xs: 4px;                     /* Course category tags */
+  --radius-sm: 6px;                     /* Type badges, code chips */
+  --radius-md: 8px;                     /* Inputs, search-pill */
+  --radius-lg: 12px;                    /* Cards, pricing tiers, course tiles */
+  --radius-xl: 16px;                    /* Feature panels */
+  --radius-pill: 9999px;                /* All buttons & status badges */
 
   /* Spacing */
   --spacing-section: 96px;
@@ -74,7 +87,7 @@ html, body {
 /* Typography Utility Classes */
 h1, h2, h3, .font-serif {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.025em;
   color: var(--color-ink);
   margin: 0 0 1rem 0;
@@ -82,7 +95,7 @@ h1, h2, h3, .font-serif {
 
 h1 {
   font-size: 3.25rem;
-  line-height: 1.08;
+  line-height: 1.10;
   letter-spacing: -0.035em;
 }
 
@@ -141,8 +154,8 @@ p {
 
 .brand-name {
   font-family: var(--font-serif);
-  font-size: 1.4rem;
-  font-weight: 500;
+  font-size: 1.35rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--color-ink);
 }
@@ -162,7 +175,8 @@ p {
 }
 
 .nav-link:hover, .nav-link.active {
-  color: var(--color-ink);
+  color: var(--color-brand-green-dark);
+  font-weight: 600;
 }
 
 .nav-right {
@@ -173,22 +187,23 @@ p {
 
 .nav-user-chip {
   font-size: 0.85rem;
-  color: var(--color-muted);
-  background: var(--color-surface-card);
-  padding: 4px 12px;
+  color: var(--color-brand-green-dark);
+  background: var(--color-brand-green-soft);
+  padding: 4px 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-hairline);
+  font-weight: 600;
 }
 
-/* Buttons */
+/* MongoDB Universal Pill Buttons ({rounded.full}) */
 .btn-primary {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
   font-family: var(--font-sans);
   font-size: 0.9rem;
-  font-weight: 500;
-  padding: 10px 20px;
-  border-radius: var(--radius-md);
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
   border: none;
   cursor: pointer;
   text-decoration: none;
@@ -197,26 +212,30 @@ p {
   justify-content: center;
   gap: 0.5rem;
   transition: background-color 0.15s ease, transform 0.1s ease;
+  box-shadow: 0 2px 8px rgba(80, 171, 118, 0.3);
 }
 
 .btn-primary:hover {
   background-color: var(--color-primary-active);
+  transform: translateY(-1px);
 }
 
 .btn-primary:disabled {
   background-color: var(--color-primary-disabled);
+  color: var(--color-muted);
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .btn-secondary {
-  background-color: var(--color-canvas);
+  background-color: transparent;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 0.9rem;
-  font-weight: 500;
-  padding: 10px 20px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-hairline);
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-hairline-strong);
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
@@ -226,19 +245,19 @@ p {
 }
 
 .btn-secondary:hover {
-  background-color: var(--color-surface-card);
-  border-color: var(--color-hairline-soft);
+  background-color: var(--color-surface-soft);
+  border-color: var(--color-brand-green-dark);
 }
 
 .btn-secondary-on-dark {
-  background-color: var(--color-surface-dark-elevated);
+  background-color: transparent;
   color: var(--color-on-dark);
   font-family: var(--font-sans);
   font-size: 0.9rem;
-  font-weight: 500;
-  padding: 10px 20px;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255,255,255,0.1);
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-hairline-dark);
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
@@ -248,7 +267,7 @@ p {
 }
 
 .btn-secondary-on-dark:hover {
-  background-color: #312e2a;
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .btn-danger {
@@ -256,9 +275,9 @@ p {
   color: #fff;
   font-family: var(--font-sans);
   font-size: 0.9rem;
-  font-weight: 500;
-  padding: 10px 20px;
-  border-radius: var(--radius-md);
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
   border: none;
   cursor: pointer;
   transition: opacity 0.15s ease;
@@ -274,7 +293,7 @@ p {
 }
 
 .container-editorial {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 3rem 2rem 5rem;
 }
@@ -282,34 +301,67 @@ p {
 /* Badges & Pills */
 .badge-pill {
   font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--color-ink);
-  background-color: var(--color-surface-card);
+  font-weight: 600;
+  color: var(--color-brand-green-dark);
+  background-color: var(--color-brand-green-soft);
   padding: 4px 12px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--color-hairline);
+  border: 1px solid #c8e6d7;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
 }
 
-.badge-coral {
+.badge-coral, .badge-green {
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-on-primary);
   background-color: var(--color-primary);
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: var(--radius-pill);
+}
+
+.badge-purple {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: var(--color-accent-purple);
+  padding: 3px 10px;
+  border-radius: var(--radius-xs);
+}
+
+.badge-orange {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: var(--color-accent-orange);
+  padding: 3px 10px;
+  border-radius: var(--radius-xs);
+}
+
+.badge-blue {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: var(--color-accent-blue);
+  padding: 3px 10px;
+  border-radius: var(--radius-xs);
 }
 
 .badge-teal {
   font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--color-surface-dark);
-  background-color: var(--color-accent-teal);
-  padding: 3px 10px;
+  font-weight: 600;
+  color: var(--color-on-dark);
+  background-color: var(--color-brand-teal-mid);
+  padding: 4px 12px;
   border-radius: var(--radius-pill);
 }
 
@@ -366,7 +418,7 @@ p {
   height: 48px;
   padding: 0 1.25rem;
   background-color: var(--color-canvas);
-  border: 1px solid var(--color-hairline);
+  border: 1px solid var(--color-hairline-strong);
   border-radius: var(--radius-md);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -376,8 +428,8 @@ p {
 }
 
 .search-input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(204, 120, 92, 0.15);
+  border-color: var(--color-brand-green-dark);
+  box-shadow: 0 0 0 3px rgba(0, 237, 100, 0.25);
 }
 
 .search-button {
@@ -397,7 +449,7 @@ p {
   margin: 0;
   padding: 0.5rem;
   z-index: 50;
-  box-shadow: 0 10px 30px rgba(20, 20, 19, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 30, 43, 0.08);
 }
 
 .suggestions-dropdown li button {
@@ -418,23 +470,24 @@ p {
 }
 
 .suggestions-dropdown li button:hover {
-  background-color: var(--color-surface-card);
+  background-color: var(--color-brand-green-soft);
 }
 
 .suggestion-type {
   font-size: 0.75rem;
-  color: var(--color-muted);
+  color: var(--color-brand-green-dark);
   font-family: var(--font-mono);
+  font-weight: 600;
 }
 
-/* Code Window / Dark Product Surface Card */
+/* Code Window / Elegant MongoDB Dark Canvas Mockup Card */
 .product-mockup-card-dark {
-  background-color: var(--color-surface-dark);
-  border-radius: var(--radius-xl);
+  background-color: #001922;
+  border-radius: var(--radius-lg);
   padding: var(--spacing-lg);
-  color: var(--color-on-dark);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #C1D5CD;
+  box-shadow: 0 12px 32px rgba(0, 30, 43, 0.25);
+  border: 1px solid rgba(0, 237, 100, 0.25);
 }
 
 .mockup-header {
@@ -443,7 +496,7 @@ p {
   justify-content: space-between;
   padding-bottom: 0.85rem;
   margin-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .window-dots {
@@ -459,30 +512,32 @@ p {
 
 .dot-red { background-color: #ff5f56; }
 .dot-yellow { background-color: #ffbd2e; }
-.dot-green { background-color: #27c93f; }
+.dot-green { background-color: #00ED64; }
 
 .mockup-title {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--color-on-dark-soft);
+  color: #88A498;
+  font-weight: 500;
 }
 
 .code-block {
-  background-color: var(--color-surface-dark-soft);
+  background-color: #00131B;
   border-radius: var(--radius-md);
-  padding: 1rem;
+  padding: 1.1rem;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: #e6e4df;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #D2E4DC;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   overflow-x: auto;
 }
 
-.code-keyword { color: #cc785c; }
-.code-function { color: #5db8a6; }
-.code-string { color: #e8a55a; }
-.code-comment { color: #6c6a64; font-style: italic; }
-.code-number { color: #5db872; }
+.code-keyword { color: #00ED64; font-weight: 600; }
+.code-function { color: #7EE7AC; font-weight: 500; }
+.code-string { color: #FFAB66; }
+.code-comment { color: #5C7A6E; font-style: italic; }
+.code-number { color: #38BDF8; }
 
 /* Results List */
 .results-meta {
@@ -501,15 +556,17 @@ p {
 }
 
 .result-card {
-  background-color: var(--color-surface-card);
+  background-color: var(--color-canvas);
   border-radius: var(--radius-lg);
   padding: 1.5rem 1.75rem;
   border: 1px solid var(--color-hairline);
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  box-shadow: rgba(0, 30, 43, 0.04) 0px 1px 2px 0px;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .result-card:hover {
-  border-color: var(--color-primary-disabled);
+  border-color: var(--color-brand-green-dark);
+  box-shadow: rgba(0, 30, 43, 0.08) 0px 4px 12px 0px;
 }
 
 .result-card-header {
@@ -522,23 +579,24 @@ p {
 .result-title {
   font-family: var(--font-serif);
   font-size: 1.35rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-ink);
   text-decoration: none;
 }
 
 .result-title:hover {
-  color: var(--color-primary);
+  color: var(--color-brand-green-dark);
 }
 
 .result-score {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--color-muted);
-  background-color: var(--color-canvas);
+  color: var(--color-brand-green-dark);
+  background-color: var(--color-brand-green-soft);
   padding: 3px 8px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--color-hairline);
+  border: 1px solid #c8e6d7;
+  font-weight: 600;
 }
 
 .result-snippet {
@@ -572,10 +630,11 @@ p {
 }
 
 .feature-card {
-  background-color: var(--color-surface-card);
+  background-color: var(--color-canvas);
   border-radius: var(--radius-lg);
   padding: var(--spacing-xl);
   border: 1px solid var(--color-hairline);
+  box-shadow: rgba(0, 30, 43, 0.04) 0px 1px 2px 0px;
   display: flex;
   flex-direction: column;
 }
@@ -583,14 +642,15 @@ p {
 .feature-icon {
   width: 40px;
   height: 40px;
-  background-color: var(--color-canvas);
+  background-color: var(--color-brand-green-soft);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-primary);
+  color: var(--color-brand-green-dark);
   margin-bottom: 1.25rem;
-  border: 1px solid var(--color-hairline);
+  border: 1px solid #c8e6d7;
+  font-weight: bold;
 }
 
 .feature-card h3 {
@@ -604,17 +664,19 @@ p {
   margin: 0;
 }
 
-/* Coral Full-Bleed Callout Card */
+/* MongoDB Forest Green Callout Band with Bright Green CTA */
 .callout-coral-band {
-  background-color: var(--color-primary);
-  border-radius: var(--radius-xl);
+  background-color: #00251A;
+  border-radius: var(--radius-lg);
   padding: 3.5rem 3rem;
-  color: var(--color-on-primary);
+  color: #E6F7ED;
   margin: 4rem 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
+  border: 1.5px solid #00684A;
+  box-shadow: 0 12px 30px rgba(0, 237, 100, 0.1);
 }
 
 @media (max-width: 800px) {
@@ -626,12 +688,12 @@ p {
 }
 
 .callout-coral-band h2 {
-  color: var(--color-on-primary);
+  color: var(--color-on-dark);
   margin-bottom: 0.75rem;
 }
 
 .callout-coral-band p {
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--color-on-dark-soft);
   margin: 0;
   font-size: 1.1rem;
 }
@@ -640,10 +702,11 @@ p {
 .auth-page-wrapper {
   max-width: 440px;
   margin: 4rem auto;
-  background-color: var(--color-surface-card);
-  border-radius: var(--radius-xl);
+  background-color: var(--color-canvas);
+  border-radius: var(--radius-lg);
   padding: 3rem 2.5rem;
   border: 1px solid var(--color-hairline);
+  box-shadow: rgba(0, 30, 43, 0.08) 0px 4px 12px 0px;
 }
 
 .auth-form {
@@ -660,7 +723,7 @@ p {
 
 .form-label {
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-ink);
 }
 
@@ -668,7 +731,7 @@ p {
   height: 44px;
   padding: 0 1rem;
   background-color: var(--color-canvas);
-  border: 1px solid var(--color-hairline);
+  border: 1px solid var(--color-hairline-strong);
   border-radius: var(--radius-md);
   font-family: var(--font-sans);
   font-size: 0.95rem;
@@ -677,8 +740,8 @@ p {
 }
 
 .form-input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(204, 120, 92, 0.15);
+  border-color: var(--color-brand-green-dark);
+  box-shadow: 0 0 0 3px rgba(0, 237, 100, 0.25);
 }
 
 /* Analytics Dashboard */
@@ -690,17 +753,18 @@ p {
 }
 
 .stat-card {
-  background-color: var(--color-surface-card);
+  background-color: var(--color-canvas);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   border: 1px solid var(--color-hairline);
+  box-shadow: rgba(0, 30, 43, 0.04) 0px 1px 2px 0px;
 }
 
 .stat-value {
   font-family: var(--font-serif);
   font-size: 2.25rem;
-  font-weight: 500;
-  color: var(--color-ink);
+  font-weight: 700;
+  color: #50ab76;
   display: block;
   margin-bottom: 0.25rem;
 }
@@ -713,11 +777,12 @@ p {
 
 .chart-card-dark {
   background-color: var(--color-surface-dark);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   padding: 2rem;
   color: var(--color-on-dark);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-hairline-dark);
   margin-top: 2rem;
+  box-shadow: rgba(0, 30, 43, 0.12) 0px 12px 24px -4px;
 }
 
 .chart-card-dark h3 {
@@ -727,21 +792,23 @@ p {
 
 /* Upload Page */
 .upload-card {
-  background-color: var(--color-surface-card);
-  border-radius: var(--radius-xl);
+  background-color: var(--color-canvas);
+  border-radius: var(--radius-lg);
   padding: 3rem;
   border: 1px solid var(--color-hairline);
-  max-width: 600px;
+  max-width: 650px;
   margin: 0 auto;
+  box-shadow: rgba(0, 30, 43, 0.08) 0px 4px 12px 0px;
 }
 
 /* Document Details Page */
 .document-detail-card {
-  background-color: var(--color-surface-card);
-  border-radius: var(--radius-xl);
+  background-color: var(--color-canvas);
+  border-radius: var(--radius-lg);
   padding: 2.5rem;
   border: 1px solid var(--color-hairline);
   margin-bottom: 2rem;
+  box-shadow: rgba(0, 30, 43, 0.04) 0px 1px 2px 0px;
 }
 
 .meta-grid {
@@ -761,22 +828,22 @@ p {
 
 .meta-item dd {
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-ink);
   margin: 0;
 }
 
-/* Footer */
+/* Footer - MongoDB Deep Teal Footer */
 .footer-dark {
-  background-color: var(--color-surface-dark);
+  background-color: var(--color-brand-teal-deep);
   color: var(--color-on-dark-soft);
   padding: 4rem 2rem 3rem;
   margin-top: var(--spacing-section);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--color-hairline-dark);
 }
 
 .footer-inner {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1.5fr repeat(3, 1fr);
@@ -797,6 +864,7 @@ p {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  font-weight: 700;
 }
 
 .footer-col h4 {
@@ -826,14 +894,14 @@ p {
 }
 
 .footer-col a:hover {
-  color: var(--color-on-dark);
+  color: var(--color-primary);
 }
 
 .footer-bottom {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 3rem auto 0;
   padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--color-hairline-dark);
   font-size: 0.85rem;
   display: flex;
   justify-content: space-between;

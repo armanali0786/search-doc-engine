@@ -26,7 +26,7 @@ export function NavBar() {
     <header className="top-nav">
       <Link to="/" className="brand-group">
         <span className="spike-mark">
-          <SpikeMark size={18} color="#cc785c" />
+          <SpikeMark size={20} color="#50ab76" />
         </span>
         <span className="brand-name">DocEngine</span>
       </Link>
@@ -52,7 +52,7 @@ export function NavBar() {
       <div className="nav-right">
         {isAuthenticated ? (
           <div ref={dropdownRef} style={{ position: 'relative' }}>
-            {/* User Profile Pill Button */}
+            {/* MongoDB User Profile Pill Button */}
             <button
               type="button"
               onClick={() => setDropdownOpen(!dropdownOpen)}
@@ -61,21 +61,21 @@ export function NavBar() {
                 alignItems: 'center',
                 gap: '0.6rem',
                 backgroundColor: '#ffffff',
-                border: '1px solid var(--color-border)',
-                borderRadius: '24px',
-                padding: '4px 12px 4px 5px',
+                border: '1px solid var(--color-hairline-strong)',
+                borderRadius: '9999px',
+                padding: '4px 14px 4px 5px',
                 cursor: 'pointer',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
+                boxShadow: 'rgba(0, 30, 43, 0.08) 0px 2px 6px 0px',
                 transition: 'all 0.15s ease',
               }}
             >
-              {/* Avatar Circle */}
+              {/* Avatar Circle in Bright MongoDB Green */}
               <div
                 style={{
                   width: '28px',
                   height: '28px',
                   borderRadius: '50%',
-                  backgroundColor: '#cc785c',
+                  backgroundColor: '#50ab76',
                   color: '#ffffff',
                   fontWeight: 700,
                   fontSize: '0.85rem',
@@ -95,7 +95,7 @@ export function NavBar() {
                     width: '8px',
                     height: '8px',
                     borderRadius: '50%',
-                    backgroundColor: '#10b981',
+                    backgroundColor: '#00684A',
                     border: '1.5px solid #ffffff',
                   }}
                 />
@@ -105,8 +105,8 @@ export function NavBar() {
               <span
                 style={{
                   fontSize: '0.85rem',
-                  color: '#141413',
-                  fontWeight: 500,
+                  color: '#001E2B',
+                  fontWeight: 600,
                   maxWidth: '180px',
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
@@ -117,7 +117,7 @@ export function NavBar() {
               </span>
 
               {/* Dropdown Arrow */}
-              <span style={{ fontSize: '0.75rem', color: '#71717a' }}>
+              <span style={{ fontSize: '0.75rem', color: '#5C6F84' }}>
                 {dropdownOpen ? '▲' : '▼'}
               </span>
             </button>
@@ -129,27 +129,26 @@ export function NavBar() {
                   position: 'absolute',
                   top: 'calc(100% + 8px)',
                   right: 0,
-                  width: '260px',
+                  width: '270px',
                   backgroundColor: '#ffffff',
-                  border: '1px solid var(--color-border)',
+                  border: '1px solid var(--color-hairline)',
                   borderRadius: 'var(--radius-lg)',
-                  boxShadow: '0 12px 32px rgba(0,0,0,0.12)',
+                  boxShadow: 'rgba(0, 30, 43, 0.12) 0px 12px 24px -4px',
                   padding: '1.25rem',
                   zIndex: 1000,
-                  animation: 'fadeIn 0.15s ease-out',
                 }}
               >
                 {/* User Info Header */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem', paddingBottom: '0.85rem', borderBottom: '1px solid var(--color-border)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem', paddingBottom: '0.85rem', borderBottom: '1px solid var(--color-hairline)' }}>
                   <div
                     style={{
-                      width: '40px',
-                      height: '40px',
+                      width: '42px',
+                      height: '42px',
                       borderRadius: '50%',
-                      backgroundColor: '#cc785c',
+                      backgroundColor: '#50ab76',
                       color: '#ffffff',
-                      fontWeight: 700,
-                      fontSize: '1.1rem',
+                      fontWeight: 800,
+                      fontSize: '1.15rem',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -158,10 +157,10 @@ export function NavBar() {
                     {initial}
                   </div>
                   <div style={{ overflow: 'hidden' }}>
-                    <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#141413', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#001E2B', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {email}
                     </div>
-                    <span style={{ fontSize: '0.75rem', color: '#71717a' }}>
+                    <span style={{ fontSize: '0.75rem', color: '#00684A', fontWeight: 600 }}>
                       🟢 Active Developer
                     </span>
                   </div>
@@ -176,12 +175,13 @@ export function NavBar() {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.6rem',
-                      padding: '8px 10px',
+                      padding: '9px 12px',
                       fontSize: '0.85rem',
-                      color: '#141413',
+                      fontWeight: 600,
+                      color: '#001E2B',
                       textDecoration: 'none',
-                      borderRadius: '6px',
-                      backgroundColor: '#faf9f5',
+                      borderRadius: '8px',
+                      backgroundColor: '#E6F7ED',
                     }}
                   >
                     📁 My Uploaded Documents
@@ -194,12 +194,13 @@ export function NavBar() {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.6rem',
-                      padding: '8px 10px',
+                      padding: '9px 12px',
                       fontSize: '0.85rem',
-                      color: '#141413',
+                      fontWeight: 600,
+                      color: '#001E2B',
                       textDecoration: 'none',
-                      borderRadius: '6px',
-                      backgroundColor: '#faf9f5',
+                      borderRadius: '8px',
+                      backgroundColor: '#F9FBFA',
                     }}
                   >
                     📊 Telemetry &amp; Metrics
@@ -212,12 +213,13 @@ export function NavBar() {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.6rem',
-                      padding: '8px 10px',
+                      padding: '9px 12px',
                       fontSize: '0.85rem',
-                      color: '#141413',
+                      fontWeight: 600,
+                      color: '#001E2B',
                       textDecoration: 'none',
-                      borderRadius: '6px',
-                      backgroundColor: '#faf9f5',
+                      borderRadius: '8px',
+                      backgroundColor: '#F9FBFA',
                     }}
                   >
                     🧠 CS Engineering Portal
@@ -234,11 +236,11 @@ export function NavBar() {
                   style={{
                     width: '100%',
                     padding: '9px 14px',
-                    backgroundColor: '#fee2e2',
-                    color: '#991b1b',
-                    border: '1px solid #fca5a5',
-                    borderRadius: '6px',
-                    fontWeight: 600,
+                    backgroundColor: '#FFEBEB',
+                    color: '#E11D48',
+                    border: '1px solid #FFC2C2',
+                    borderRadius: '9999px',
+                    fontWeight: 700,
                     fontSize: '0.85rem',
                     cursor: 'pointer',
                     display: 'flex',
@@ -258,7 +260,7 @@ export function NavBar() {
             <Link to="/login" className="nav-link">
               Sign in
             </Link>
-            <Link to="/register" className="btn-primary" style={{ padding: '6px 16px', fontSize: '0.85rem' }}>
+            <Link to="/register" className="btn-primary" style={{ padding: '8px 20px', fontSize: '0.85rem' }}>
               Try DocEngine
             </Link>
           </>

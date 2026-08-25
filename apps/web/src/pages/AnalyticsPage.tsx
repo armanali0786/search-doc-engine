@@ -35,8 +35,8 @@ export function AnalyticsPage() {
   return (
     <div className="container-editorial">
       <div style={{ marginBottom: '2.5rem' }}>
-        <span className="badge-coral">SYSTEM TELEMETRY</span>
-        <h1 style={{ marginTop: '0.5rem' }}>Search Analytics & Metrics</h1>
+        <span className="badge-green">SYSTEM TELEMETRY</span>
+        <h1 style={{ marginTop: '0.5rem' }}>Search Analytics &amp; Metrics</h1>
         <p className="text-muted" style={{ fontSize: '1.1rem' }}>
           Real-time performance indicators, query cache hit ratios, and index segment statistics.
         </p>
@@ -53,7 +53,7 @@ export function AnalyticsPage() {
       <div className="chart-card-dark">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
           <h3>Top Query Frequencies</h3>
-          <span className="badge-pill" style={{ color: 'var(--color-on-dark)', backgroundColor: 'var(--color-surface-dark-elevated)', borderColor: 'rgba(255,255,255,0.1)' }}>
+          <span className="badge-pill" style={{ color: 'var(--color-on-dark)', backgroundColor: '#001E2B', borderColor: 'rgba(255,255,255,0.1)' }}>
             Histogram View
           </span>
         </div>
@@ -63,16 +63,39 @@ export function AnalyticsPage() {
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
             <XAxis dataKey="query" stroke="#a09d96" />
             <YAxis allowDecimals={false} stroke="#a09d96" />
-            <Tooltip
-              contentStyle={{ backgroundColor: '#252320', borderColor: 'rgba(255,255,255,0.1)', color: '#faf9f5', borderRadius: '8px' }}
-              itemStyle={{ color: '#cc785c' }}
-            />
-            <Bar dataKey="count" fill="#cc785c" radius={[4, 4, 0, 0]} />
+            <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(80, 171, 118, 0.12)' }} />
+            <Bar dataKey="count" fill="#50ab76" radius={[6, 6, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>
     </div>
   );
+}
+
+function CustomTooltip({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) {
+  if (active && payload && payload.length) {
+    return (
+      <div
+        style={{
+          backgroundColor: '#001E2B',
+          border: '1.5px solid #50ab76',
+          borderRadius: '10px',
+          padding: '10px 16px',
+          boxShadow: '0 10px 25px rgba(0, 0, 0, 0.4)',
+          fontFamily: 'var(--font-sans)',
+        }}
+      >
+        <div style={{ color: '#50ab76', fontWeight: 700, fontSize: '0.9rem', marginBottom: '4px' }}>
+          q="{label}"
+        </div>
+        <div style={{ color: '#FFFFFF', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#50ab76' }} />
+          <span>Total Volume: <strong style={{ color: '#50ab76' }}>{payload[0].value}</strong></span>
+        </div>
+      </div>
+    );
+  }
+  return null;
 }
 
 function Stat({ label, value }: { label: string; value: string | number }) {

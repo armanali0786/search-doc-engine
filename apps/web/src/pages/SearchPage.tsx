@@ -65,12 +65,12 @@ export function SearchPage() {
         {/* Left Side: Search Controls */}
         <div>
           <div style={{ marginBottom: '0.75rem' }}>
-            <span className="badge-coral">LIVE SEARCH ENGINE</span>
+            <span className="badge-green">LIVE SEARCH ENGINE</span>
           </div>
           <h1 style={{ fontSize: '2.5rem', marginBottom: '1rem', lineHeight: 1.15 }}>
             Intelligent Document Search
           </h1>
-          <p className="hero-subhead" style={{ marginBottom: '1.5rem', fontSize: '1rem', color: '#52524e' }}>
+          <p className="hero-subhead" style={{ marginBottom: '1.5rem', fontSize: '1rem', color: '#5C6F84' }}>
             Search indexed documents instantly using Inverted Index posting lists, Trie prefix autocomplete, and O(1) LRU query caching.
           </p>
 
@@ -82,9 +82,9 @@ export function SearchPage() {
           />
 
           <div className="hero-tags" style={{ marginTop: '1.25rem' }}>
-            <span className="badge-pill">HashMap O(1)</span>
-            <span className="badge-pill">Trie Autocomplete</span>
-            <span className="badge-pill">Binary Search</span>
+            <span className="badge-purple">HashMap O(1)</span>
+            <span className="badge-orange">Trie Autocomplete</span>
+            <span className="badge-blue">Binary Search</span>
             <span className="badge-pill">Heap Top-K</span>
             <span className="badge-pill">LRU Cache</span>
           </div>
@@ -94,17 +94,17 @@ export function SearchPage() {
         <div
           style={{
             backgroundColor: '#ffffff',
-            border: '1px solid var(--color-border)',
+            border: '1px solid var(--color-hairline)',
             borderRadius: 'var(--radius-lg)',
             padding: '1.75rem',
-            boxShadow: '0 8px 30px rgba(0,0,0,0.04)',
+            boxShadow: 'rgba(0, 30, 43, 0.08) 0px 4px 12px 0px',
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.05em', color: '#cc785c', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.05em', color: '#00684A', textTransform: 'uppercase' }}>
               SEARCH EXECUTION GRAPH
             </span>
-            <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#71717a' }}>
+            <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#5C6F84' }}>
               Query: <strong>"{currentQuery}"</strong>
             </span>
           </div>
@@ -118,32 +118,32 @@ export function SearchPage() {
                 alignItems: 'center',
                 justify: 'space-between',
                 padding: '0.75rem 1rem',
-                backgroundColor: '#faf9f5',
-                border: '1.5px solid #e4e4e7',
+                backgroundColor: '#F9FBFA',
+                border: '1.5px solid #E8EDEB',
                 borderRadius: '8px',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <span style={{ fontSize: '1.1rem' }}>⌨️</span>
                 <div>
-                  <div style={{ fontWeight: 600, fontSize: '0.85rem' }}>1. Query Tokenizer</div>
-                  <div style={{ fontSize: '0.75rem', color: '#71717a' }}>Normalize &amp; Clean Tokens</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.85rem', color: '#001E2B' }}>1. Query Tokenizer</div>
+                  <div style={{ fontSize: '0.75rem', color: '#5C6F84' }}>Normalize &amp; Clean Tokens</div>
                 </div>
               </div>
-              <span className="badge-pill" style={{ fontSize: '0.7rem', backgroundColor: '#e4e4e7' }}>
+              <span className="badge-pill" style={{ fontSize: '0.7rem' }}>
                 300ms Debounce
               </span>
             </div>
 
             {/* Arrow */}
-            <div style={{ textAlign: 'center', color: '#cc785c', fontSize: '0.9rem', lineHeight: 1 }}>↓</div>
+            <div style={{ textAlign: 'center', color: '#00684A', fontSize: '0.9rem', lineHeight: 1 }}>↓</div>
 
             {/* Step 2: LRU Cache Decision Branch */}
             <div
               style={{
                 padding: '0.85rem 1rem',
-                backgroundColor: isCacheHit ? '#ecfdf5' : '#faf9f5',
-                border: isCacheHit ? '1.5px solid #10b981' : '1.5px solid #e4e4e7',
+                backgroundColor: isCacheHit ? '#E6F7ED' : '#F9FBFA',
+                border: isCacheHit ? '1.5px solid #00ED64' : '1.5px solid #E8EDEB',
                 borderRadius: '8px',
                 transition: 'all 0.3s ease',
               }}
@@ -152,18 +152,18 @@ export function SearchPage() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                   <span style={{ fontSize: '1.1rem' }}>💾</span>
                   <div>
-                    <div style={{ fontWeight: 600, fontSize: '0.85rem' }}>2. O(1) LRU Query Cache</div>
-                    <div style={{ fontSize: '0.75rem', color: '#71717a' }}>HashMap + Doubly Linked List</div>
+                    <div style={{ fontWeight: 600, fontSize: '0.85rem', color: '#001E2B' }}>2. O(1) LRU Query Cache</div>
+                    <div style={{ fontSize: '0.75rem', color: '#5C6F84' }}>HashMap + Doubly Linked List</div>
                   </div>
                 </div>
                 <span
                   style={{
                     fontSize: '0.7rem',
-                    padding: '3px 8px',
-                    borderRadius: '12px',
+                    padding: '3px 10px',
+                    borderRadius: '9999px',
                     fontWeight: 700,
-                    backgroundColor: isCacheHit ? '#10b981' : '#f4f4f5',
-                    color: isCacheHit ? '#ffffff' : '#71717a',
+                    backgroundColor: isCacheHit ? '#00ED64' : '#F4F4F5',
+                    color: isCacheHit ? '#001E2B' : '#71717A',
                   }}
                 >
                   {isCacheHit ? '⚡ CACHE HIT' : 'CACHE MISS'}
@@ -172,7 +172,7 @@ export function SearchPage() {
             </div>
 
             {/* Arrow */}
-            <div style={{ textAlign: 'center', color: isCacheHit ? '#a1a1aa' : '#cc785c', fontSize: '0.9rem', lineHeight: 1 }}>
+            <div style={{ textAlign: 'center', color: isCacheHit ? '#8899A6' : '#00684A', fontSize: '0.9rem', lineHeight: 1 }}>
               {isCacheHit ? '↘ Skip Index' : '↓ (Miss Path)'}
             </div>
 
@@ -181,32 +181,32 @@ export function SearchPage() {
               <div
                 style={{
                   padding: '0.75rem',
-                  backgroundColor: !isCacheHit && response ? '#fff7ed' : '#faf9f5',
-                  border: !isCacheHit && response ? '1.5px solid #f97316' : '1.5px solid #e4e4e7',
+                  backgroundColor: !isCacheHit && response ? '#FFF7ED' : '#F9FBFA',
+                  border: !isCacheHit && response ? '1.5px solid #FF6B00' : '1.5px solid #E8EDEB',
                   borderRadius: '8px',
                 }}
               >
                 <div style={{ fontSize: '1rem', marginBottom: '0.2rem' }}>🌲</div>
-                <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>3. Trie & Inverted Index</div>
-                <div style={{ fontSize: '0.7rem', color: '#71717a', marginTop: '0.2rem' }}>Binary Posting Lists</div>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', color: '#001E2B' }}>3. Trie &amp; Inverted Index</div>
+                <div style={{ fontSize: '0.7rem', color: '#5C6F84', marginTop: '0.2rem' }}>Binary Posting Lists</div>
               </div>
 
               <div
                 style={{
                   padding: '0.75rem',
-                  backgroundColor: !isCacheHit && response ? '#fff7ed' : '#faf9f5',
-                  border: !isCacheHit && response ? '1.5px solid #f97316' : '1.5px solid #e4e4e7',
+                  backgroundColor: !isCacheHit && response ? '#FFF7ED' : '#F9FBFA',
+                  border: !isCacheHit && response ? '1.5px solid #FF6B00' : '1.5px solid #E8EDEB',
                   borderRadius: '8px',
                 }}
               >
                 <div style={{ fontSize: '1rem', marginBottom: '0.2rem' }}>📊</div>
-                <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>4. Min-Heap Top-K</div>
-                <div style={{ fontSize: '0.7rem', color: '#71717a', marginTop: '0.2rem' }}>Multi-Factor Scoring</div>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', color: '#001E2B' }}>4. Min-Heap Top-K</div>
+                <div style={{ fontSize: '0.7rem', color: '#5C6F84', marginTop: '0.2rem' }}>Multi-Factor Scoring</div>
               </div>
             </div>
 
             {/* Arrow */}
-            <div style={{ textAlign: 'center', color: '#cc785c', fontSize: '0.9rem', lineHeight: 1 }}>↓</div>
+            <div style={{ textAlign: 'center', color: '#00684A', fontSize: '0.9rem', lineHeight: 1 }}>↓</div>
 
             {/* Step 5: Final Output */}
             <div
@@ -215,7 +215,7 @@ export function SearchPage() {
                 alignItems: 'center',
                 justify: 'space-between',
                 padding: '0.75rem 1rem',
-                backgroundColor: '#181715',
+                backgroundColor: '#001E2B',
                 color: '#ffffff',
                 borderRadius: '8px',
               }}
@@ -224,12 +224,12 @@ export function SearchPage() {
                 <span style={{ fontSize: '1.1rem' }}>🎯</span>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: '0.85rem' }}>5. Ranked Search Results</div>
-                  <div style={{ fontSize: '0.75rem', color: '#a1a1aa' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#A2B5CD' }}>
                     {response ? `${response.total} Documents (${response.tookMs}ms)` : 'Ready to search'}
                   </div>
                 </div>
               </div>
-              <span style={{ fontSize: '0.75rem', color: '#cc785c', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
+              <span style={{ fontSize: '0.75rem', color: '#00ED64', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
                 READY
               </span>
             </div>
@@ -248,39 +248,39 @@ export function SearchPage() {
 
       {/* Error Message */}
       {error && (
-        <div style={{ padding: '1.5rem', backgroundColor: '#fee2e2', border: '1px solid #fca5a5', borderRadius: 'var(--radius-md)', color: '#991b1b', margin: '2rem 0' }}>
+        <div style={{ padding: '1.5rem', backgroundColor: '#FFEBEB', border: '1px solid #FFC2C2', borderRadius: 'var(--radius-md)', color: '#E11D48', margin: '2rem 0' }}>
           <strong>Search Error:</strong> {error}
         </div>
       )}
 
       {/* Live Search Telemetry Breakdown */}
       {response && (
-        <div style={{ margin: '2rem 0', backgroundColor: '#ffffff', padding: '1.5rem 2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border)', boxShadow: '0 4px 16px rgba(0,0,0,0.03)' }}>
+        <div style={{ margin: '2rem 0', backgroundColor: '#ffffff', padding: '1.5rem 2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-hairline)', boxShadow: 'rgba(0, 30, 43, 0.04) 0px 4px 12px 0px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
-            <h3 style={{ fontSize: '1.25rem', color: '#141413' }}>
-              🔍 Search Results &amp; Execution Telemetry for <span style={{ color: '#cc785c' }}>"{response.query}"</span>
+            <h3 style={{ fontSize: '1.25rem', color: '#001E2B' }}>
+              🔍 Search Results &amp; Execution Telemetry for <span style={{ color: '#00684A' }}>"{response.query}"</span>
             </h3>
-            <span style={{ fontSize: '0.85rem', color: '#71717a', fontFamily: 'var(--font-mono)' }}>
+            <span style={{ fontSize: '0.85rem', color: '#5C6F84', fontFamily: 'var(--font-mono)' }}>
               Execution Time: <strong>{response.tookMs} ms</strong>
             </span>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', fontSize: '0.9rem' }}>
-            <div style={{ backgroundColor: '#faf9f5', padding: '1rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)' }}>
-              <div style={{ color: '#71717a', fontSize: '0.75rem', fontWeight: 600 }}>RESULTS FOUND</div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#141413', marginTop: '0.25rem' }}>{response.total} Documents</div>
+            <div style={{ backgroundColor: '#F9FBFA', padding: '1rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-hairline)' }}>
+              <div style={{ color: '#5C6F84', fontSize: '0.75rem', fontWeight: 600 }}>RESULTS FOUND</div>
+              <div style={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#001E2B', marginTop: '0.25rem' }}>{response.total} Documents</div>
             </div>
 
-            <div style={{ backgroundColor: '#faf9f5', padding: '1rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)' }}>
-              <div style={{ color: '#71717a', fontSize: '0.75rem', fontWeight: 600 }}>CACHE ENGINE</div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 'bold', color: response.cacheHit ? '#10b981' : '#cc785c', marginTop: '0.25rem' }}>
+            <div style={{ backgroundColor: '#F9FBFA', padding: '1rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-hairline)' }}>
+              <div style={{ color: '#5C6F84', fontSize: '0.75rem', fontWeight: 600 }}>CACHE ENGINE</div>
+              <div style={{ fontSize: '1.4rem', fontWeight: 'bold', color: response.cacheHit ? '#00684A' : '#FF6B00', marginTop: '0.25rem' }}>
                 {response.cacheHit ? 'O(1) Cache Hit' : 'O(log N) Index Miss'}
               </div>
             </div>
 
-            <div style={{ backgroundColor: '#faf9f5', padding: '1rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)' }}>
-              <div style={{ color: '#71717a', fontSize: '0.75rem', fontWeight: 600 }}>SEARCH ALGORITHM</div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#141413', marginTop: '0.25rem' }}>Heap Top-K</div>
+            <div style={{ backgroundColor: '#F9FBFA', padding: '1rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-hairline)' }}>
+              <div style={{ color: '#5C6F84', fontSize: '0.75rem', fontWeight: 600 }}>SEARCH ALGORITHM</div>
+              <div style={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#001E2B', marginTop: '0.25rem' }}>Heap Top-K</div>
             </div>
           </div>
         </div>
@@ -307,32 +307,32 @@ export function SearchPage() {
         </div>
 
         <div className="feature-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
-          <div className="feature-card" style={{ position: 'relative' }}>
-            <div className="badge-coral" style={{ fontSize: '0.7rem', marginBottom: '0.5rem' }}>STAGE 1</div>
+          <div className="feature-card" style={{ position: 'relative', borderTop: '3px solid #9061F9' }}>
+            <div className="badge-purple" style={{ fontSize: '0.7rem', marginBottom: '0.5rem' }}>STAGE 1</div>
             <h3>300ms Input Debounce &amp; Normalization</h3>
             <p>
               Input events are debounced for 300ms to prevent query spamming. Terms are lowercased, stripped of punctuation, and split into tokens.
             </p>
           </div>
 
-          <div className="feature-card" style={{ position: 'relative' }}>
-            <div className="badge-coral" style={{ fontSize: '0.7rem', marginBottom: '0.5rem' }}>STAGE 2</div>
+          <div className="feature-card" style={{ position: 'relative', borderTop: '3px solid #00ED64' }}>
+            <div className="badge-green" style={{ fontSize: '0.7rem', marginBottom: '0.5rem' }}>STAGE 2</div>
             <h3>O(1) LRU Query Cache Check</h3>
             <p>
               The query is checked against our HashMap + Doubly Linked List cache. On a hit, cached results return instantly without database or index lookups.
             </p>
           </div>
 
-          <div className="feature-card" style={{ position: 'relative' }}>
-            <div className="badge-coral" style={{ fontSize: '0.7rem', marginBottom: '0.5rem' }}>STAGE 3</div>
+          <div className="feature-card" style={{ position: 'relative', borderTop: '3px solid #FF6B00' }}>
+            <div className="badge-orange" style={{ fontSize: '0.7rem', marginBottom: '0.5rem' }}>STAGE 3</div>
             <h3>Inverted Index Posting List Lookup</h3>
             <p>
               On a cache miss, DocEngine binary searches the posting list for each term. Multi-term queries evaluate Set Intersection in O(N1 + N2) time.
             </p>
           </div>
 
-          <div className="feature-card" style={{ position: 'relative' }}>
-            <div className="badge-coral" style={{ fontSize: '0.7rem', marginBottom: '0.5rem' }}>STAGE 4</div>
+          <div className="feature-card" style={{ position: 'relative', borderTop: '3px solid #0284C7' }}>
+            <div className="badge-blue" style={{ fontSize: '0.7rem', marginBottom: '0.5rem' }}>STAGE 4</div>
             <h3>Min-Heap Top-K Relevance Ranking</h3>
             <p>
               Candidates are scored using a weighted multi-factor formula (TF-IDF + freshness decay + popularity). A Min-Heap extracts the top K results in O(N log K) time.
