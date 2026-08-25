@@ -18,12 +18,30 @@ export function AnalyticsPage() {
       .catch((err) => setError(err.message));
   }, []);
 
-  if (error) return <p className="error">{error}</p>;
-  if (!summary) return <p>Loading analytics...</p>;
+  if (error) return (
+    <div className="container-editorial">
+      <div style={{ padding: '2rem', backgroundColor: '#fee2e2', color: '#991b1b', borderRadius: 'var(--radius-lg)' }}>
+        Failed to load analytics: {error}
+      </div>
+    </div>
+  );
+
+  if (!summary) return (
+    <div className="container-editorial" style={{ textAlign: 'center', padding: '5rem' }}>
+      <p className="text-muted" style={{ fontStyle: 'italic' }}>Loading system telemetry...</p>
+    </div>
+  );
 
   return (
-    <div className="analytics-page">
-      <h1>Search Analytics</h1>
+    <div className="container-editorial">
+      <div style={{ marginBottom: '2.5rem' }}>
+        <span className="badge-coral">SYSTEM TELEMETRY</span>
+        <h1 style={{ marginTop: '0.5rem' }}>Search Analytics & Metrics</h1>
+        <p className="text-muted" style={{ fontSize: '1.1rem' }}>
+          Real-time performance indicators, query cache hit ratios, and index segment statistics.
+        </p>
+      </div>
+
       <div className="stat-grid">
         <Stat label="Search volume (7d)" value={summary.searchVolume} />
         <Stat label="Cache hit ratio" value={`${(summary.cacheHitRatio * 100).toFixed(1)}%`} />
@@ -32,16 +50,27 @@ export function AnalyticsPage() {
         <Stat label="Avg. latency" value={`${summary.averageLatencyMs.toFixed(1)}ms`} />
       </div>
 
-      <h2>Top queries</h2>
-      <ResponsiveContainer width="100%" height={300}>
-        <BarChart data={summary.topQueries}>
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="query" />
-          <YAxis allowDecimals={false} />
-          <Tooltip />
-          <Bar dataKey="count" fill="#4f46e5" />
-        </BarChart>
-      </ResponsiveContainer>
+      <div className="chart-card-dark">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+          <h3>Top Query Frequencies</h3>
+          <span className="badge-pill" style={{ color: 'var(--color-on-dark)', backgroundColor: 'var(--color-surface-dark-elevated)', borderColor: 'rgba(255,255,255,0.1)' }}>
+            Histogram View
+          </span>
+        </div>
+
+        <ResponsiveContainer width="100%" height={320}>
+          <BarChart data={summary.topQueries}>
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
+            <XAxis dataKey="query" stroke="#a09d96" />
+            <YAxis allowDecimals={false} stroke="#a09d96" />
+            <Tooltip
+              contentStyle={{ backgroundColor: '#252320', borderColor: 'rgba(255,255,255,0.1)', color: '#faf9f5', borderRadius: '8px' }}
+              itemStyle={{ color: '#cc785c' }}
+            />
+            <Bar dataKey="count" fill="#cc785c" radius={[4, 4, 0, 0]} />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
     </div>
   );
 }

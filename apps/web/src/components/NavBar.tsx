@@ -1,29 +1,51 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
+import { SpikeMark } from './SpikeMark.js';
 
 export function NavBar() {
   const { isAuthenticated, email, logout } = useAuth();
+  const location = useLocation();
 
   return (
-    <nav className="nav-bar">
-      <Link to="/" className="brand">
-        DocEngine
+    <header className="top-nav">
+      <Link to="/" className="brand-group">
+        <span className="spike-mark">
+          <SpikeMark size={18} color="#cc785c" />
+        </span>
+        <span className="brand-name">DocEngine</span>
       </Link>
-      <div className="nav-links">
-        <Link to="/">Search</Link>
-        <Link to="/upload">Upload</Link>
-        <Link to="/analytics">Analytics</Link>
+
+      <nav className="nav-center">
+        <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}>
+          Search
+        </Link>
+        <Link to="/upload" className={`nav-link ${location.pathname === '/upload' ? 'active' : ''}`}>
+          Upload
+        </Link>
+        <Link to="/analytics" className={`nav-link ${location.pathname === '/analytics' ? 'active' : ''}`}>
+          Analytics
+        </Link>
+      </nav>
+
+      <div className="nav-right">
         {isAuthenticated ? (
           <>
-            <span className="nav-user">{email}</span>
-            <button type="button" onClick={logout}>
+            <span className="nav-user-chip">{email}</span>
+            <button type="button" onClick={logout} className="btn-secondary" style={{ padding: '6px 14px', fontSize: '0.85rem' }}>
               Log out
             </button>
           </>
         ) : (
-          <Link to="/login">Log in</Link>
+          <>
+            <Link to="/login" className="nav-link">
+              Sign in
+            </Link>
+            <Link to="/register" className="btn-primary" style={{ padding: '6px 16px', fontSize: '0.85rem' }}>
+              Try DocEngine
+            </Link>
+          </>
         )}
       </div>
-    </nav>
+    </header>
   );
 }

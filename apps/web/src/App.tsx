@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
+import { Footer } from './components/Footer.js';
 import { NavBar } from './components/NavBar.js';
 import { ProtectedRoute } from './components/ProtectedRoute.js';
 import { AuthProvider } from './hooks/useAuth.js';
@@ -52,6 +53,7 @@ export function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      <Footer />
     </AuthProvider>
   );
 }

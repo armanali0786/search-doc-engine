@@ -25,41 +25,99 @@ export function DocumentPage() {
     navigate('/');
   }
 
-  if (error) return <p className="error">{error}</p>;
-  if (!document) return <p>Loading...</p>;
+  if (error) return (
+    <div className="container-editorial">
+      <div style={{ padding: '2rem', backgroundColor: '#fee2e2', color: '#991b1b', borderRadius: 'var(--radius-lg)' }}>
+        Error loading document: {error}
+      </div>
+    </div>
+  );
+
+  if (!document) return (
+    <div className="container-editorial" style={{ textAlign: 'center', padding: '5rem' }}>
+      <p className="text-muted" style={{ fontStyle: 'italic' }}>Loading document metadata...</p>
+    </div>
+  );
 
   return (
-    <div className="document-page">
-      <h1>{document.filename}</h1>
-      <dl>
-        <dt>Status</dt>
-        <dd>{document.status}</dd>
-        <dt>Content type</dt>
-        <dd>{document.contentType}</dd>
-        <dt>Size</dt>
-        <dd>{document.size.toLocaleString()} bytes</dd>
-        <dt>Category</dt>
-        <dd>{document.category ?? '—'}</dd>
-        <dt>Uploaded</dt>
-        <dd>{new Date(document.createdAt).toLocaleString()}</dd>
-      </dl>
-      <button type="button" onClick={handleDelete} className="danger">
-        Delete document
-      </button>
+    <div className="container-editorial">
+      <div style={{ marginBottom: '1.5rem' }}>
+        <Link to="/" className="text-muted" style={{ textDecoration: 'none', fontSize: '0.9rem' }}>
+          ← Back to Search
+        </Link>
+      </div>
 
-      <h2>Related documents</h2>
-      {related.length === 0 ? (
-        <p className="empty-state">No related documents found.</p>
-      ) : (
-        <ul>
-          {related.map((doc) => (
-            <li key={doc.id}>
-              <Link to={`/documents/${doc.id}`}>{doc.filename}</Link>
-              <span className="relationship"> ({doc.relationship})</span>
-            </li>
-          ))}
-        </ul>
-      )}
+      <div className="document-detail-card">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+          <div>
+            <span className="badge-coral">DOCUMENT INSPECTOR</span>
+            <h1 style={{ marginTop: '0.5rem', marginBottom: '0.25rem' }}>{document.filename}</h1>
+            <span className="badge-pill">ID: {document.id}</span>
+          </div>
+
+          <button type="button" onClick={handleDelete} className="btn-danger">
+            Delete Document
+          </button>
+        </div>
+
+        <dl className="meta-grid">
+          <div className="meta-item">
+            <dt>Indexing Status</dt>
+            <dd>
+              <span className="badge-pill" style={{ backgroundColor: '#d1fae5', color: '#065f46', borderColor: '#a7f3d0' }}>
+                {document.status}
+              </span>
+            </dd>
+          </div>
+          <div className="meta-item">
+            <dt>MIME / Content Type</dt>
+            <dd className="text-mono">{document.contentType}</dd>
+          </div>
+          <div className="meta-item">
+            <dt>File Size</dt>
+            <dd>{document.size.toLocaleString()} bytes</dd>
+          </div>
+          <div className="meta-item">
+            <dt>Category</dt>
+            <dd>{document.category ?? 'Uncategorized'}</dd>
+          </div>
+          <div className="meta-item">
+            <dt>Uploaded Timestamp</dt>
+            <dd>{new Date(document.createdAt).toLocaleString()}</dd>
+          </div>
+          <div className="meta-item">
+            <dt>Document Version</dt>
+            <dd>v{document.version}</dd>
+          </div>
+        </dl>
+      </div>
+
+      {/* Related Documents Graph Section */}
+      <div className="feature-card" style={{ marginTop: '2rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+          <span className="badge-coral">GRAPH TRAVERSAL</span>
+          <h2 style={{ fontSize: '1.5rem', margin: 0 }}>Related Documents (BFS/DFS Traversal)</h2>
+        </div>
+
+        {related.length === 0 ? (
+          <p className="text-muted" style={{ fontStyle: 'italic', margin: 0 }}>
+            No related documents discovered via shared keywords or graph references.
+          </p>
+        ) : (
+          <div className="results-grid" style={{ marginTop: '1rem' }}>
+            {related.map((doc) => (
+              <div key={doc.id} className="result-card" style={{ padding: '1rem 1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Link to={`/documents/${doc.id}`} className="result-title" style={{ fontSize: '1.1rem' }}>
+                  {doc.filename}
+                </Link>
+                <span className="badge-pill" style={{ color: 'var(--color-primary)', backgroundColor: 'var(--color-surface-soft)' }}>
+                  Relationship: {doc.relationship}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

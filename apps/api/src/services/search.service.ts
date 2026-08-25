@@ -135,16 +135,19 @@ export class SearchService {
 
     const top = topK(scored, options.limit, (s) => s.score);
 
-    const results: SearchResult[] = top.map((s) => {
-      const meta = this.searchIndex.getByUuid(s.docId)!;
-      this.searchIndex.recordHit(s.docId);
-      return {
-        documentId: s.docId,
-        filename: meta.filename,
-        score: scoreByDocId.get(s.docId) ?? 0,
-        snippet: buildSnippet(meta.extractedText, queryTerms),
-      };
-    });
+    const results: SearchResult[] = top
+      .map((s) => {
+        const meta = this.searchIndex.getByUuid(s.docId);
+        if (!meta) return null;
+        this.searchIndex.recordHit(s.docId);
+        return {
+          documentId: s.docId,
+          filename: meta.filename,
+          score: scoreByDocId.get(s.docId) ?? 0,
+          snippet: buildSnippet(meta.extractedText, queryTerms),
+        };
+      })
+      .filter((r): r is SearchResult => r !== null);
 
     return { results, total: candidates.length };
   }

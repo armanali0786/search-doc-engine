@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { SpikeMark } from '../components/SpikeMark.js';
 import { useAuth } from '../hooks/useAuth.js';
 
 export function LoginPage() {
@@ -21,26 +22,55 @@ export function LoginPage() {
   }
 
   return (
-    <div className="auth-page">
-      <h1>Log in</h1>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-        <button type="submit">Log in</button>
-      </form>
-      {error && <p className="error">{error}</p>}
+    <div className="container-editorial">
+      <div className="auth-page-wrapper">
+        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+          <SpikeMark size={28} color="#cc785c" />
+          <h1 style={{ marginTop: '0.75rem', fontSize: '2.5rem', marginBottom: '0.25rem' }}>Welcome Back</h1>
+          <p className="text-muted" style={{ fontSize: '0.95rem' }}>
+            Sign in to access DocEngine document indexing & search.
+          </p>
+        </div>
+
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label className="form-label">Email Address</label>
+            <input
+              type="email"
+              className="form-input"
+              placeholder="name@company.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label className="form-label">Password</label>
+            <input
+              type="password"
+              className="form-input"
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+          </div>
+
+          <button type="submit" className="btn-primary" style={{ height: '44px', marginTop: '0.5rem' }}>
+            Sign in
+          </button>
+        </form>
+
+        {error && <p className="error-text" style={{ textAlign: 'center', marginTop: '1rem' }}>{error}</p>}
+
+        <div style={{ marginTop: '2rem', textAlign: 'center', fontSize: '0.9rem', color: 'var(--color-muted)' }}>
+          Don't have an account?{' '}
+          <Link to="/register" style={{ color: 'var(--color-primary)', fontWeight: 500, textDecoration: 'none' }}>
+            Create an account
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
